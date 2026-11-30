@@ -8,4 +8,4 @@ Installation is done via Helm charts following the instruction from: https://git
 
 At the moment there is only a dev-deployment:
 
-* https://sd-submit.sddev.csc.fi/
+- https://sd-submit.sddev.csc.fi/

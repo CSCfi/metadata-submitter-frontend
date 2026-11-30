@@ -5,3 +5,7 @@ This repository consists of metadata-submitter front-end that is usually deploye
 ## Installation
 
 Installation is done via Helm charts following the instruction from: https://github.com/CSCfi/metadata-submitter-helm
+
+At the moment there is only a dev-deployment:
+
+* https://sd-submit.sddev.csc.fi/

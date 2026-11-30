@@ -26,7 +26,7 @@ const restHandlers = [
           submissionId: id,
           workflow: "SD",
         })
-      : new HttpResponse("Not found", { status: 404 })
+      : new HttpResponse(null, { status: 400 })
   }),
   // Catch all other GET requests
   http.get("*", () => {

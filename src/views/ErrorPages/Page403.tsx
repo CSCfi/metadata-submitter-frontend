@@ -1,45 +1,28 @@
-import React, { useState, useEffect } from "react"
+import React from "react"
 
-import { Button } from "@mui/material"
-import { styled } from "@mui/material/styles"
 import Typography from "@mui/material/Typography"
 import { useTranslation } from "react-i18next"
-import { Navigate } from "react-router"
+import { Link } from "react-router"
 
-import { GetCountdownTime } from "./ErrorPagesHelper"
-
-import ErrorPageContainer from "components/ErrorPageContainer"
-
-const StyledButton = styled(Button)(() => ({
-  marginTop: "3.6rem",
-  height: "5rem",
-  width: "18rem",
-}))
+import { ErrorPageContainer, StyledButton } from "components/ErrorPageContainer"
+import { getHomeLink } from "utils"
 
 const Page403: React.FC = () => {
-  const [redirect, setRedirect] = useState(false)
-
   const { t } = useTranslation()
 
-  const countdownTime = GetCountdownTime(10, 1000)
-
-  useEffect(() => {
-    if (countdownTime === 0) {
-      setRedirect(true)
-    }
-  }, [countdownTime])
-
-  return redirect ? (
-    <Navigate to="/home" />
-  ) : (
+  return (
     <ErrorPageContainer title={t("errorPages.page403.errorTitle")}>
       <Typography variant="body1" paragraph={true} data-testid="403text">
         {t("errorPages.page403.errorText")}
       </Typography>
-      <Typography variant="body1">
-        {t("errorPages.page403.countDown", { countdownTime })}
-      </Typography>
-      <StyledButton variant="contained" href="/home" color="primary" size="large">
+      <StyledButton
+        variant="contained"
+        component={Link}
+        to={getHomeLink()}
+        color="primary"
+        size="large"
+        data-testid="back-to-homepage"
+      >
         {t("errorPages.page403.buttonText")}
       </StyledButton>
     </ErrorPageContainer>

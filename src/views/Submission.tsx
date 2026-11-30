@@ -5,7 +5,7 @@ import Grid from "@mui/material/Grid"
 import LinearProgress from "@mui/material/LinearProgress"
 import Paper from "@mui/material/Paper"
 import { useTranslation } from "react-i18next"
-import { useNavigate, useParams } from "react-router"
+import { useParams } from "react-router"
 
 import WizardStepper from "components/SubmissionWizard/WizardComponents/WizardStepper"
 import WizardMapObjectsToStepHook from "components/SubmissionWizard/WizardHooks/WizardMapObjectsToStepsHook"
@@ -35,7 +35,7 @@ import Page404 from "views/ErrorPages/Page404"
 const getStepContent = (mappedSteps: MappedSteps[], wizardStep: number, objectType: string) => {
   const stepSchema =
     mappedSteps.length && objectType && Number.isInteger(wizardStep)
-      ? mappedSteps[wizardStep - 1].schemas.find(schema => schema.objectType === objectType)
+      ? mappedSteps[wizardStep - 1]?.schemas.find(schema => schema.objectType === objectType)
       : null
   if (!stepSchema) return null
   // Render corrent component based on the defined 'componentKey'
@@ -56,7 +56,6 @@ const SubmissionWizard: React.FC = () => {
   const mappedSteps = useAppSelector(state => state.wizardMappedSteps)
   const remsInfo = useAppSelector(state => state.remsInfo)
 
-  const navigate = useNavigate()
   const params = useParams()
   const queryParams = useQuery()
 
@@ -72,7 +71,14 @@ const SubmissionWizard: React.FC = () => {
     description: "",
     steps: [],
   })
-  const [isValidStep, setValidStep] = useState<boolean>(true)
+  const [isValidSubmission, setValidSubmission] = useState<boolean>(true)
+
+  // Step is valid if it's within the workflow's steps
+  const isValidStep =
+    !currentWorkflow.steps.length ||
+    (Number.isInteger(wizardStep) &&
+      wizardStep > 0 &&
+      wizardStep < currentWorkflow.steps.length + 1)
 
   const objectFormRef = useRef<HandlerRef>(undefined)
 
@@ -91,20 +97,22 @@ const SubmissionWizard: React.FC = () => {
            */
           if (workflowType === WorkflowTypes.sd)
             dispatch(setObjectTypesArray(Object.keys(SDObjectTypes)))
-          setFetchingSubmission(false)
         } catch (error) {
-          if (isAxiosErrorWithStatus(error, 404)) setValidStep(false) // Not a valid step if submissionId is not found
+          if (isAxiosErrorWithStatus(error, 400)) {
+            setValidSubmission(false)
+          } else {
+            dispatch(
+              updateStatus({
+                status: ResponseStatus.error,
+                response: error,
+                helperText: "snackbarMessages.error.helperText.fetchSubmission",
+              })
+            )
+          }
 
-          navigate({ pathname: "" })
-          dispatch(
-            updateStatus({
-              status: ResponseStatus.error,
-              response: error,
-              helperText: "snackbarMessages.error.helperText.fetchSubmission",
-            })
-          )
           dispatch(resetSubmission())
         }
+        setFetchingSubmission(false)
         dispatch(resetObjects())
         dispatch(resetCurrentObject())
       }
@@ -114,7 +122,7 @@ const SubmissionWizard: React.FC = () => {
     return () => {
       isMounted = false
     }
-  }, [submissionId, navigate, dispatch])
+  }, [submissionId, dispatch])
 
   useEffect(() => {
     let isMounted = true
@@ -195,14 +203,6 @@ const SubmissionWizard: React.FC = () => {
         const workflowData = await loadJSONData<Workflow>(`workflows/${workflowType}`.toLowerCase())
         validateJSONData(workflowSchema, workflowData)
         setCurrentWorkflow(workflowData)
-
-        // Get steps from the workflow and check for validStep
-        if (
-          !Number.isInteger(wizardStep) ||
-          wizardStep < 0 ||
-          wizardStep > workflowData.steps.length + 1
-        )
-          setValidStep(false)
       }
     }
     getWorkflow()
@@ -220,7 +220,7 @@ const SubmissionWizard: React.FC = () => {
     dispatch(setWizardMappedSteps(mappedSteps))
   }, [submission, objects, objectTypesArray, currentWorkflow, t])
 
-  return isValidStep ? (
+  return isValidSubmission && isValidStep ? (
     <Container sx={{ flex: "1 0 auto", p: 0 }} maxWidth={false} disableGutters>
       <Grid
         sx={{

@@ -1,3 +1,5 @@
+import { useEffect } from "react"
+
 import Button from "@mui/material/Button"
 import Container from "@mui/material/Container"
 import Paper from "@mui/material/Paper"
@@ -60,6 +62,10 @@ const Login: React.FC = () => {
   if (import.meta.env.NODE_ENV === "development") {
     loginRoute = "http://localhost:5430/api/login"
   }
+
+  useEffect(() => {
+    sessionStorage.removeItem("user")
+  }, [])
 
   return (
     <LoginContainer disableGutters maxWidth={false}>

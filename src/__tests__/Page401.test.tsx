@@ -4,11 +4,16 @@ import { vi } from "vitest"
 
 import App from "App"
 import { renderWithProviders } from "utils/test-utils"
-import Page401 from "views/ErrorPages/Page401"
 
 describe("Page401", () => {
+  afterEach(() => sessionStorage.clear())
+
   test("renders Page401 component", () => {
-    renderWithProviders(<Page401 />)
+    renderWithProviders(
+      <MemoryRouter initialEntries={[{ pathname: "/error401" }]}>
+        <App />
+      </MemoryRouter>
+    )
     expect(screen.getByText("401 – NOT LOGGED IN")).toBeInTheDocument()
     expect(screen.getByTestId("401text")).toBeInTheDocument()
   })
@@ -30,5 +35,18 @@ describe("Page401", () => {
 
     expect(component.getByTestId("login-button")).toBeInTheDocument()
     vi.useRealTimers()
+  })
+
+  test("clears stored user on render", () => {
+    sessionStorage.setItem(
+      "user",
+      JSON.stringify({ id: "001", name: "Test User", projects: [{ projectId: "PROJECT1" }] })
+    )
+    renderWithProviders(
+      <MemoryRouter initialEntries={[{ pathname: "/error401" }]}>
+        <App />
+      </MemoryRouter>
+    )
+    expect(sessionStorage.getItem("user")).toBeNull()
   })
 })

@@ -116,3 +116,8 @@ export const formatBytes = (bytes: number, decimals: number = 2) => {
 export const isAxiosErrorWithStatus = (error: unknown, status: number): boolean => {
   return axios.isAxiosError(error) && error.response?.status === status
 }
+
+export const getHomeLink = () => {
+  const isLoggedIn = Boolean(sessionStorage.getItem("user"))
+  return isLoggedIn ? "/home" : "/"
+}

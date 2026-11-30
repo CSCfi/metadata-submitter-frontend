@@ -17,6 +17,9 @@ const restHandlers = [
       projects: [{ project_id: "PROJECT1" }],
     })
   }),
+  http.get("*/submissions", () => {
+    return HttpResponse.json({})
+  }),
 ]
 
 const server = setupServer(...restHandlers)
@@ -34,8 +37,8 @@ describe("HomePage", () => {
     )
   })
 
-  test("should render its content correctly", () => {
-    expect(screen.getByTestId("all-tab")).toBeInTheDocument()
+  test("should render its content correctly", async () => {
+    expect(await screen.findByTestId("all-tab")).toBeInTheDocument()
     expect(screen.getByTestId("draft-tab")).toBeInTheDocument()
     expect(screen.getByTestId("published-tab")).toBeInTheDocument()
     expect(screen.getByTestId("link-create-submission")).toBeInTheDocument()

@@ -1,6 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit"
 
-//import bucketsAPIService from "services/bucketsAPI"
 import type { Bucket } from "types"
 
 const initialState: Bucket[] = []
@@ -9,27 +8,18 @@ const bucketsSlice = createSlice({
   name: "buckets",
   initialState,
   reducers: {
-    setBuckets: (state, action) => {
+    setBuckets: (_state, action: PayloadAction<string[]>) => {
       return action.payload.map(bucket => ({
         bucketName: bucket,
         files: [],
       }))
     },
     addFiles: (state, action: PayloadAction<Bucket>) => {
-      return state.map(element => {
-        if (element.bucketName !== action.payload.bucketName) {
-          return element
-        }
-
-        return {
-          bucketName: element.bucketName,
-          files: action.payload.files,
-        }
-      })
+      const bucket = state.find(element => element.bucketName === action.payload.bucketName)
+      if (bucket) bucket.files = action.payload.files // The Immer library handles immutability
     },
-    resetBuckets: () => initialState,
   },
 })
 
-export const { setBuckets, addFiles, resetBuckets } = bucketsSlice.actions
+export const { setBuckets, addFiles } = bucketsSlice.actions
 export default bucketsSlice.reducer

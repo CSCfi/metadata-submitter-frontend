@@ -9,7 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Updated unit tests for error pages
 - Refactored Redux state buckets
+
+### Removed
+
+- (users) The 400 error page, as this error should be handled within the UI without navigating away or switching views.
+- (users) Countdown for automatic redirection to home page on error page 403 (#949)
+
+### Fixed
+
+- (users) Wrong submissionId or wizard step should redirect to error page 404 instead of an empty view (#1161)
+- (users) Error page 403 no longer redirects to page 401 for unauthenticated user (#949)
+- (users) Typing random URL path redirects to error page 404 (#1160)
+
+### Added
+
+- sessionStorage for user state for navigating if authenticated user ever reach error 403 and 404 during their session.
+- ProtectedRoute.tsx component for specific URL paths that require user logged in
 
 ## [2026.11.9] - 2026-11-30
 

@@ -1,9 +1,6 @@
 import React, { ReactElement } from "react"
 
-import { Divider } from "@mui/material"
-import Card from "@mui/material/Card"
-import CardContent from "@mui/material/CardContent"
-import Container from "@mui/material/Container"
+import { Button, Card, CardContent, Container, Divider } from "@mui/material"
 import { styled } from "@mui/system"
 
 type ErrorPageProps = {
@@ -46,7 +43,7 @@ const ErrorCardContent = styled(CardContent)(({ theme }) => ({
 /*
  * Render a customizable error page based on error codes such as 400, 401
  */
-const ErrorPage: React.FC<ErrorPageProps> = (props: ErrorPageProps) => {
+const ErrorPageContainer: React.FC<ErrorPageProps> = (props: ErrorPageProps) => {
   const { children, title } = props
 
   return (
@@ -60,4 +57,13 @@ const ErrorPage: React.FC<ErrorPageProps> = (props: ErrorPageProps) => {
   )
 }
 
-export default ErrorPage
+const StyledButton = styled(Button)(() => ({
+  margin: "3rem",
+  display: "flex",
+  textAlign: "center",
+  justifyContent: "center",
+  height: "5rem",
+  width: "20rem",
+})) as typeof Button
+
+export { ErrorPageContainer, StyledButton }

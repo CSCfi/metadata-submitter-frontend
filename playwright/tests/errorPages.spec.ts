@@ -7,20 +7,6 @@ import { addApiPrefix } from "utils/getConfig"
 const prefixedPath: string = await addApiPrefix("/v1/submissions")
 
 test.describe("catch error codes and display corresponding error page", function () {
-  test("should redirect to 400 page if response status code is 400 ", async ({ page, login }) => {
-    await login()
-    await page.route(`${prefixedPath}*`, async route => {
-      await route.fulfill({
-        body: "Bad request!",
-        status: 400,
-      })
-    })
-    await page.waitForLoadState("load")
-    await expect(
-      page.locator(".MuiCard-root", { hasText: /400 – BAD REQUEST/ }).first()
-    ).toBeVisible()
-  })
-
   test("should redirect to 401 page if no granted access", async ({ page }) => {
     await page.goto("/en/submission?step=1")
     await page.waitForLoadState("domcontentloaded")

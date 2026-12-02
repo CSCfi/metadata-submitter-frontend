@@ -17,6 +17,7 @@ import { resetStepObject, updateStep } from "features/wizardStepObjectSlice"
 import { resetWorkflowType } from "features/workflowTypeSlice"
 import { useAppDispatch, useAppSelector } from "hooks"
 import type { HandlerRef } from "types"
+import { useQuery } from "utils"
 
 // Top & bottom borders for first and last disabled elements
 const AccordionWrapper = styled("div")(({ theme }) => ({
@@ -85,11 +86,12 @@ const WizardStepper = ({ ref }: { ref?: HandlerRef }) => {
 
   const location = useLocation()
 
+  const queryParams = useQuery()
   // Set step on initialization based on query paramater in url
   // Steps with single step item (dataset details, data bucket & summary) should have only step item as active item
   useEffect(() => {
     if (location.search.includes("step")) {
-      const stepInUrl = Number(location.search.split("step=")[1].slice(0, 1))
+      const stepInUrl = Number(queryParams.get("step"))
       const currentStep = mappedSteps[stepInUrl - 1]
 
       if (currentStep?.schemas?.length) {

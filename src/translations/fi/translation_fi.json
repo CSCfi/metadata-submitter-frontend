@@ -196,10 +196,6 @@
     }
   },
   "errorPages": {
-    "page400": {
-      "errorTitle": "400 – VIRHEELLINEN PYYNTÖ",
-      "errorText": "Virhe sivupyynnössä. Tämä voi johtua esimerkiksi puuttuvasta salasanasta ja/tai käyttäjänimestä"
-    },
     "page401": {
       "errorTitle": "401 – ET OLE KIRJAUTUNUT SISÄÄN",
       "errorText": "Näet tämän sivun, koska kirjautumistiedoissasi oli virhe, sessiosi umpeutui tai et ole kirjautunut sisään.",
@@ -209,13 +205,13 @@
     "page403": {
       "errorTitle": "403 – KIELLETTY TOIMINTO",
       "errorText": "Näet tämän sivun, koska yritit suorittaa kielletyn toiminnon.",
-      "countDown": "Automaattinen uudellenohjaus {{countdownTime}}s.",
       "buttonText": "Siirry kotisivulle"
     },
     "page404": {
       "errorTitle": "404 – SIVUA EI LÖYDY",
       "errorText": "Etsimääsi sivua {{path}} ei löydy",
-      "erroGoBack": "Palaa edelliselle sivulle"
+      "errorGoBack": "Palaa edelliselle sivulle",
+      "errorGoHome": "Siirry kotisivulle"
     },
     "page500": {
       "errorTitle": "500 – PALVELU EI OLE SAATAVILLA",

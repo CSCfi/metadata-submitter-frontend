@@ -1,20 +1,21 @@
 import { useEffect, useState } from "react"
 
-import Container from "@mui/material/Container"
+import { Container, ContainerProps } from "@mui/material"
 import CssBaseline from "@mui/material/CssBaseline"
-import { Routes, Route, useLocation, Navigate } from "react-router"
+import { styled } from "@mui/material/styles"
+import { Routes, Route, useLocation, Navigate, type Location } from "react-router"
 
 import i18n from "./i18n"
 
 import APIKeysModal from "components/APIKeysModal"
 import Footer from "components/Footer"
 import Nav from "components/Nav"
+import ProtectedRoute from "components/ProtectedRoute"
 import SecondaryNav from "components/SecondaryNav"
 import StatusMessageHandler from "components/StatusMessageHandler"
 import { Locale } from "constants/translation"
 import { setLocale } from "features/localeSlice"
 import { useAppSelector, useAppDispatch } from "hooks"
-import Page400 from "views/ErrorPages/Page400"
 import Page401 from "views/ErrorPages/Page401"
 import Page403 from "views/ErrorPages/Page403"
 import Page404 from "views/ErrorPages/Page404"
@@ -23,8 +24,10 @@ import Home from "views/Home"
 import Login from "views/Login"
 import SubmissionWizard from "views/Submission"
 
-const NavigationMenu = ({ handleOpenKeyModal }) => {
-  const location = useLocation()
+const NavigationMenu: React.FC<{ handleOpenKeyModal: () => void; location: Location }> = ({
+  handleOpenKeyModal,
+  location,
+}) => {
   return (
     <>
       <Nav
@@ -36,13 +39,27 @@ const NavigationMenu = ({ handleOpenKeyModal }) => {
   )
 }
 
+const StyledContainer = styled(Container)(() => ({
+  margin: 0,
+  padding: 0,
+  width: "100%",
+  display: "flex",
+  flexDirection: "column",
+  height: "100%",
+}))
+
+const RouteContainer = (props: ContainerProps) => (
+  <StyledContainer component="main" maxWidth={false} {...props} />
+)
+
 /**
  * Set up React router and app structure.
- * Routes should be in order from specific to general, root "/" and catcher "*" being the last ones.
  */
 const App: React.FC = () => {
   const dispatch = useAppDispatch()
   const locale = useAppSelector(state => state.locale)
+
+  const location = useLocation()
 
   useEffect(() => {
     // Get locale from url and set application wide locale setting
@@ -66,19 +83,9 @@ const App: React.FC = () => {
   }
 
   const submissionElement = (
-    <Container
-      component="main"
-      maxWidth={false}
-      sx={{
-        padding: 0,
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        height: "100%",
-      }}
-    >
+    <RouteContainer>
       <SubmissionWizard />
-    </Container>
+    </RouteContainer>
   )
 
   const [isOpenKeyModal, setIsOpenKeyModal] = useState(false)
@@ -86,53 +93,54 @@ const App: React.FC = () => {
   return (
     <>
       <CssBaseline />
-      <NavigationMenu handleOpenKeyModal={() => setIsOpenKeyModal(true)} />
+      <NavigationMenu handleOpenKeyModal={() => setIsOpenKeyModal(true)} location={location} />
       {isOpenKeyModal && (
         <APIKeysModal open={isOpenKeyModal} onClose={() => setIsOpenKeyModal(false)} />
       )}
       <Routes>
         <Route path="/home" element={<Navigate replace to={`/${locale}/home`} />} />
         <Route
+          path="/submission/*"
+          element={
+            <Navigate
+              replace
+              to={{ pathname: `/${locale}/${location.pathname}`, search: location.search }}
+            />
+          }
+        />
+        {/* Protected routes */}
+        <Route element={<ProtectedRoute />}>
+          <Route
+            path={setPath("home")}
+            element={
+              <RouteContainer
+                disableGutters
+                sx={{
+                  bgcolor: "common.white",
+                }}
+              >
+                <Home />
+              </RouteContainer>
+            }
+          />
+          <Route path={setPath("submission")}>
+            <Route path=":submissionId" element={submissionElement} />
+            <Route path="" element={submissionElement} />
+          </Route>
+        </Route>
+        <Route
           path="/"
           element={
-            <Container
-              component="main"
-              maxWidth={false}
-              disableGutters
-              sx={{
-                padding: 0,
-                margin: 0,
-                width: "100%",
-                height: "100%",
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
+            <RouteContainer disableGutters>
               <Login />
-            </Container>
+            </RouteContainer>
           }
         />
-        <Route
-          path={setPath("home")}
-          element={
-            <Container
-              component="main"
-              maxWidth={false}
-              disableGutters
-              sx={{ bgcolor: "common.white" }}
-            >
-              <Home />
-            </Container>
-          }
-        />
-        <Route path={setPath("submission")}>
-          <Route path=":submissionId" element={submissionElement} />
-          <Route path="" element={submissionElement} />
-        </Route>
+
+        {/* Public routes */}
         <Route path="/error401" element={<Page401 />} />
         <Route path="/error403" element={<Page403 />} />
         <Route path="/error500" element={<Page500 />} />
-        <Route path="/error400" element={<Page400 />} />
         <Route path="*" element={<Page404 />} />
       </Routes>
       <StatusMessageHandler />

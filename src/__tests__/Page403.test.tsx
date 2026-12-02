@@ -1,25 +1,23 @@
 import { act } from "react"
 
-import { screen } from "@testing-library/react"
+import { screen, fireEvent } from "@testing-library/react"
 import { http, HttpResponse } from "msw/http"
 import { setupServer } from "msw/node"
 import { MemoryRouter } from "react-router"
-import { vi } from "vitest"
 
 import App from "App"
-import { addApiPrefix } from "utils/getConfig"
 import { renderWithProviders } from "utils/test-utils"
-import Page403 from "views/ErrorPages/Page403"
-
-const prefixedPath: string = await addApiPrefix("/v1/users")
 
 const restHandlers = [
-  http.get(prefixedPath, () => {
+  http.get("*/users", () => {
     return HttpResponse.json({
       user_id: "001",
       user_name: "Test User",
       projects: [{ project_id: "PROJECT1" }],
     })
+  }),
+  http.get("*/submissions", () => {
+    return HttpResponse.json({})
   }),
 ]
 
@@ -27,17 +25,23 @@ const server = setupServer(...restHandlers)
 
 describe("Page403", () => {
   beforeAll(() => server.listen({ onUnhandledFrame: "bypass" }))
-  afterEach(() => server.resetHandlers())
+  afterEach(() => {
+    server.resetHandlers()
+    sessionStorage.clear()
+  })
   afterAll(() => server.close())
 
   test("renders Page403 component", () => {
-    renderWithProviders(<Page403 />)
+    renderWithProviders(
+      <MemoryRouter initialEntries={["/error403"]}>
+        <App />
+      </MemoryRouter>
+    )
     expect(screen.getByText("403 – FORBIDDEN")).toBeInTheDocument()
     expect(screen.getByTestId("403text")).toBeInTheDocument()
   })
 
-  test("redirects to Home Page after 10s", () => {
-    vi.useFakeTimers()
+  test("links to main page '/' if the user is not logged in", async () => {
     act(() => {
       renderWithProviders(
         <MemoryRouter initialEntries={[{ pathname: "/error403" }]}>
@@ -46,10 +50,28 @@ describe("Page403", () => {
       )
     })
     expect(screen.getByText("403 – FORBIDDEN")).toBeInTheDocument()
+    const button = screen.getByTestId("back-to-homepage")
+    expect(button).toHaveAttribute("href", "/")
+    fireEvent.click(button)
+    expect(await screen.findByTestId("login-button")).toBeInTheDocument()
+  })
+
+  test("links to home page '/home' if the user is logged in", async () => {
+    sessionStorage.setItem(
+      "user",
+      JSON.stringify({ id: "001", name: "Test User", projects: [{ projectId: "PROJECT1" }] })
+    )
     act(() => {
-      vi.advanceTimersByTime(10000)
+      renderWithProviders(
+        <MemoryRouter initialEntries={[{ pathname: "/error403" }]}>
+          <App />
+        </MemoryRouter>
+      )
     })
-    expect(screen.getByTestId("all-tab")).toBeInTheDocument()
-    vi.useRealTimers()
+    expect(screen.getByText("403 – FORBIDDEN")).toBeInTheDocument()
+    const button = screen.getByTestId("back-to-homepage")
+    expect(button).toHaveAttribute("href", "/home")
+    fireEvent.click(button)
+    expect(await screen.findByTestId("all-tab")).toBeInTheDocument()
   })
 })

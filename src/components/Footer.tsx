@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography"
 import { useTranslation } from "react-i18next"
 import { useLocation } from "react-router"
 
-const withFixedFooter = ["/", "/error400", "/error404", "/error401", "/error403", "/error500"]
+import { PublicPaths } from "constants/paths"
 
 type FooterContainerProps = GridProps & {
   isfixed?: boolean
@@ -76,7 +76,7 @@ const FooterLinkStart = styled(FooterLink)(({ theme }) => ({
 const Footer: React.FC = () => {
   const { t } = useTranslation()
   const location = useLocation()
-  const isfixed = withFixedFooter.includes(location.pathname)
+  const isfixed = PublicPaths.includes(location.pathname)
 
   return (
     <FooterContainer container data-testid="footer" isfixed={isfixed}>

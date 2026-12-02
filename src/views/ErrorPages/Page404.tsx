@@ -1,14 +1,9 @@
-import { Button, Typography, styled } from "@mui/material"
+import { Typography } from "@mui/material"
 import { useTranslation } from "react-i18next"
-import { useLocation, useNavigate } from "react-router"
+import { useLocation, useNavigate, Link } from "react-router"
 
-import ErrorPageContainer from "components/ErrorPageContainer"
-
-const StyledButton = styled(Button)(() => ({
-  marginTop: "3.6rem",
-  height: "5rem",
-  minWidth: "18rem",
-}))
+import { ErrorPageContainer, StyledButton } from "components/ErrorPageContainer"
+import { getHomeLink } from "utils"
 
 const Page404: React.FC = () => {
   const navigate = useNavigate()
@@ -25,7 +20,16 @@ const Page404: React.FC = () => {
         {t("errorPages.page404.errorText", { path: pathname })}
       </Typography>
       <StyledButton variant="contained" onClick={() => navigate(-1)} color="primary" size="large">
-        {t("errorPages.page404.erroGoBack")}
+        {t("errorPages.page404.errorGoBack")}
+      </StyledButton>
+      <StyledButton
+        variant="contained"
+        component={Link}
+        to={getHomeLink()}
+        color="primary"
+        size="large"
+      >
+        {t("errorPages.page404.errorGoHome")}
       </StyledButton>
     </ErrorPageContainer>
   )

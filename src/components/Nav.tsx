@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useState } from "react"
 
 import ExpandLess from "@mui/icons-material/ExpandLess"
 import ExpandMore from "@mui/icons-material/ExpandMore"
@@ -24,12 +24,10 @@ import logo from "../images/csc_logo.svg"
 
 import WizardAlert from "./SubmissionWizard/WizardComponents/WizardAlert"
 
-import { PathsWithoutLogin } from "constants/paths"
+import { PublicPaths } from "constants/paths"
 import { Locale } from "constants/translation"
 import { setLocale } from "features/localeSlice"
-import { resetProjectId } from "features/projectIdSlice"
 import { resetUnsavedForm } from "features/unsavedFormSlice"
-import { fetchUser, resetUser } from "features/userSlice"
 import { resetObjectType } from "features/wizardObjectTypeSlice"
 import { resetSubmission } from "features/wizardSubmissionSlice"
 import { useAppSelector, useAppDispatch } from "hooks"
@@ -77,14 +75,9 @@ const prefixedPath: string = await addApiPrefix("/logout")
 
 const NavigationLinks = () => {
   const user = useAppSelector((state: RootState) => state.user)
-  const dispatch = useAppDispatch()
   const { t } = useTranslation()
   const [anchorEl, setAnchorEl] = useState(null)
   const open = Boolean(anchorEl)
-
-  useEffect(() => {
-    dispatch(fetchUser())
-  }, [dispatch])
 
   const handleClick = event => {
     setAnchorEl(event.currentTarget)
@@ -92,6 +85,11 @@ const NavigationLinks = () => {
 
   const handleClose = () => {
     setAnchorEl(null)
+  }
+
+  const handleLogout = () => {
+    handleClose()
+    sessionStorage.removeItem("user")
   }
 
   return user.name ? (
@@ -121,15 +119,7 @@ const NavigationLinks = () => {
         onClose={handleClose}
         slotProps={{ list: { "aria-labelledby": "user-setting-button" } }}
       >
-        <MenuItem
-          component="a"
-          onClick={() => {
-            handleClose
-            dispatch(resetUser())
-            dispatch(resetProjectId())
-          }}
-          href={prefixedPath}
-        >
+        <MenuItem component="a" onClick={handleLogout} href={prefixedPath}>
           <Typography
             variant="subtitle2"
             color="text.primary"
@@ -163,7 +153,7 @@ const LanguageSelector = (props: MenuItemProps) => {
       ? location.pathname.split(`/${currentLocale}/`)[1]
       : location.pathname.replace("/", "")
 
-    if (!PathsWithoutLogin.includes(location.pathname)) {
+    if (!PublicPaths.includes(location.pathname)) {
       navigate({ pathname: `/${locale}/${pathWithoutLocale}`, search: location.search })
     }
     dispatch(setLocale(locale))
@@ -319,6 +309,7 @@ const SupportSelector = ({ handleOpenKeyModal }) => {
 const NavigationMenu = ({ handleOpenKeyModal }) => {
   const location = useLocation()
   const currentLocale = useAppSelector(state => state.locale) || Locale.defaultLocale
+  const user = useAppSelector(state => state.user)
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
   const { t } = useTranslation()
@@ -334,10 +325,13 @@ const NavigationMenu = ({ handleOpenKeyModal }) => {
     setDialogOpen(false)
   }
 
+  const isSubmissionWizard = location.pathname.includes("/submission")
+  const protectedSection = user.name && !PublicPaths.includes(location.pathname)
+
   return (
     <>
       <NavLinks>
-        {location.pathname.includes("/submission") && (
+        {isSubmissionWizard && (
           <Button
             size="large"
             variant="outlined"
@@ -348,10 +342,8 @@ const NavigationMenu = ({ handleOpenKeyModal }) => {
           </Button>
         )}
         <LanguageSelector currentLocale={currentLocale} />
-        {!PathsWithoutLogin.includes(location.pathname) && (
-          <SupportSelector handleOpenKeyModal={handleOpenKeyModal} />
-        )}
-        {!PathsWithoutLogin.includes(location.pathname) && <NavigationLinks />}
+        {protectedSection && <SupportSelector handleOpenKeyModal={handleOpenKeyModal} />}
+        {protectedSection && <NavigationLinks />}
       </NavLinks>
       {dialogOpen && (
         <WizardAlert onAlert={handleAlert} parentLocation="header" alertType={"save"}></WizardAlert>

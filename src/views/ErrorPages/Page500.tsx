@@ -3,7 +3,7 @@ import Link from "@mui/material/Link"
 import Typography from "@mui/material/Typography"
 import { useTranslation } from "react-i18next"
 
-import ErrorPageContainer from "../../components/ErrorPageContainer"
+import { ErrorPageContainer } from "components/ErrorPageContainer"
 
 const Page500: React.FC = () => {
   const { t } = useTranslation()

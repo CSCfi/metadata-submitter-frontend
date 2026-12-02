@@ -1,8 +1,8 @@
-﻿export const PathsWithoutLogin = [
-  "/",
-  "/error400",
-  "/error401",
-  "/error403",
-  "/error404",
-  "/error500",
-]
+﻿export const ErrorPaths = {
+  401: "/error401",
+  403: "/error403",
+  404: "/error404",
+  500: "/error500",
+}
+
+export const PublicPaths = ["/", ...Object.values(ErrorPaths)]

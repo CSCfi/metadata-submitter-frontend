@@ -1,5 +1,7 @@
 import { isAxiosError } from "axios"
 
+import { ErrorPaths } from "constants/paths"
+
 /* Exceptional cases where we don't redirect to an error page but only show an error message:
   - replacing XML file with same name often causes error.
   - invalid XML file returns 400.
@@ -14,10 +16,9 @@ const exceptionalRequests: { baseURL: string; method: string }[] = [
 ]
 
 const errorPages: Record<number, string> = {
-  400: "/error400",
-  401: "/error401",
-  403: "/error403",
-  500: "/error500",
+  401: ErrorPaths[401],
+  403: ErrorPaths[403],
+  500: ErrorPaths[500],
 }
 
 export const errorMonitor = (err: unknown): void => {

@@ -194,7 +194,7 @@ const WizardDataBucketStep = () => {
   )
 
   const renderHeading = () => (
-    <Typography variant="h5" fontWeight="700" color="secondary">
+    <Typography variant="h5" color="secondary" sx={{ fontWeight: "700" }}>
       {linkedBucket ? t("dataBucket.linkedBucket") : t("dataBucket.linkFromSDConnect")}
     </Typography>
   )
@@ -252,7 +252,7 @@ const WizardDataBucketStep = () => {
   return (
     <Box>
       <WizardStepContentHeader action={linkBucketButton} />
-      <Box display="flex" flexDirection="column" p="5rem" gap={4}>
+      <Box sx={{ display: "flex", flexDirection: "column", p: "5rem", gap: 4 }}>
         {renderHeading()}
         {renderBreadcrumbs()}
         {renderBucketTable()}

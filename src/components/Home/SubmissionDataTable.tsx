@@ -2,8 +2,9 @@ import { useState } from "react"
 
 import DeleteIcon from "@mui/icons-material/Delete"
 import EditIcon from "@mui/icons-material/Edit"
+import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
-import { GridColDef, GridRowParams, GridActionsCellItem, GridSortDirection } from "@mui/x-data-grid"
+import { GridColDef, GridRenderCellParams, GridSortDirection } from "@mui/x-data-grid"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router"
 
@@ -69,33 +70,33 @@ const SubmissionDataTable: React.FC<SubmissionDataTableProps> = props => {
     {
       field: "actions",
       type: "actions",
-      getActions: (params: GridRowParams) =>
-        params.row.submissionType === SubmissionStatus.unpublished
-          ? [
-              <Button>
-                <GridActionsCellItem
-                  key={params.id}
-                  icon={<EditIcon color="primary" fontSize="large" />}
-                  onClick={e => handleEditSubmission(e, params.id)}
-                  label={t("edit")}
-                  showInMenu
-                  data-testid="edit-draft-submission"
-                />
-              </Button>,
-              <Button>
-                <GridActionsCellItem
-                  key={params.id}
-                  icon={<DeleteIcon color="primary" fontSize="large" />}
-                  onClick={e =>
-                    handleDeleteSubmission(e, String(params.id), params.row.submissionType)
-                  }
-                  label={t("delete")}
-                  data-testid="delete-draft-submission"
-                  showInMenu
-                />
-              </Button>,
-            ]
-          : [],
+      renderCell: (params: GridRenderCellParams) =>
+        params.row.submissionType === SubmissionStatus.unpublished ? (
+          <Box sx={{ display: "flex", gap: 1 }}>
+            <Button
+              size="small"
+              startIcon={<EditIcon />}
+              onClick={e => handleEditSubmission(e, params.id)}
+              data-testid="edit-draft-submission"
+              sx={{
+                fontSize: "1.5rem",
+              }}
+            >
+              {t("edit")}
+            </Button>
+            <Button
+              size="small"
+              startIcon={<DeleteIcon />}
+              onClick={e => handleDeleteSubmission(e, String(params.id), params.row.submissionType)}
+              data-testid="delete-draft-submission"
+              sx={{
+                fontSize: "1.5rem",
+              }}
+            >
+              {t("delete")}
+            </Button>
+          </Box>
+        ) : null,
     },
   ]
 

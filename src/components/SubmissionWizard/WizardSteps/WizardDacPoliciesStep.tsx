@@ -31,8 +31,7 @@ const SectionTitle = ({ children, helpText }: { children: string[]; helpText: st
     variant="h5"
     gutterBottom
     component="div"
-    fontWeight="700"
-    sx={{ color: "secondary.main", pt: "3rem", pb: "1rem" }}
+    sx={{ color: "secondary.main", pt: "3rem", pb: "1rem", fontWeight: "700" }}
   >
     {children}
     <HelpTooltip helpText={helpText} placement={"right"} shortTextLength={80} />
@@ -173,7 +172,13 @@ const DacPoliciesForm = () => {
     >
       <WizardStepContentHeader action={SaveButton} />
       <Box sx={{ p: "4rem" }}>
-        <Typography variant="h4" gutterBottom component="div" color="secondary" fontWeight="700">
+        <Typography
+          variant="h4"
+          gutterBottom
+          component="div"
+          color="secondary"
+          sx={{ fontWeight: "700" }}
+        >
           {t("dacPolicies.title")}
         </Typography>
         <SectionTitle helpText={t("dacPolicies.help.organization")}>

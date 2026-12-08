@@ -651,15 +651,19 @@ const FormOneOfField = ({
                 role="listbox"
                 value={field || ""}
                 select
-                SelectProps={{ native: true }}
                 onChange={event => {
                   handleChange(event)
                 }}
                 error={!!error}
                 helperText={error?.message}
                 required={required}
-                inputProps={{ "data-testid": name }}
                 sx={{ mb: "1rem" }}
+                slotProps={{
+                  htmlInput: { "data-testid": name },
+                  select: {
+                    native: true,
+                  },
+                }}
               >
                 <option value="" disabled />
                 {options?.map((optionObject: { title: string }) => {
@@ -811,7 +815,6 @@ const FormSelectField = ({
                   helperText={error?.message}
                   required={required}
                   select
-                  SelectProps={{ native: true }}
                   onChange={e => {
                     let val = e.target.value
                     // Case: linkingAccessionIds which include "AccessionId + Form's title", we need to return only accessionId as value
@@ -821,8 +824,11 @@ const FormSelectField = ({
                     }
                     return field.onChange(val)
                   }}
-                  inputProps={{ "data-testid": name }}
                   sx={{ mb: "1rem" }}
+                  slotProps={{
+                    htmlInput: { "data-testid": name },
+                    select: { native: true },
+                  }}
                 >
                   <option aria-label="None" value="" disabled />
                   {options.map(option => {
@@ -1156,16 +1162,22 @@ const FormAutocompleteField = ({
                         variant="outlined"
                         error={!!error}
                         required={required}
-                        InputProps={{
-                          ...params.InputProps,
-                          endAdornment: (
-                            <React.Fragment>
-                              {loading ? <CircularProgress color="inherit" size={20} /> : null}
-                              {params.InputProps.endAdornment}
-                            </React.Fragment>
-                          ),
+                        slotProps={{
+                          ...params.slotProps,
+                          input: {
+                            ...params.slotProps?.input,
+                            endAdornment: (
+                              <>
+                                {loading && <CircularProgress color="inherit" size={20} />}
+                                {params.slotProps?.input?.endAdornment}
+                              </>
+                            ),
+                          },
+                          htmlInput: {
+                            ...params.slotProps?.htmlInput,
+                            "data-testid": `${name}-inputField`,
+                          } as React.InputHTMLAttributes<HTMLInputElement>,
                         }}
-                        inputProps={{ ...params.inputProps, "data-testid": `${name}-inputField` }}
                         sx={[
                           {
                             "&.MuiAutocomplete-endAdornment": {
@@ -1359,7 +1371,7 @@ const FormBooleanField = ({
         // DAC form: "values" of MainContact checkbox
         const values = getValues(name)
         return (
-          <Box display="inline" px={1}>
+          <Box sx={{ display: "flex", px: 1 }}>
             <FormControl error={!!error} required={required}>
               <FormGroup>
                 <BaselineDiv>
@@ -1370,12 +1382,14 @@ const FormBooleanField = ({
                         {...rest}
                         name={name}
                         required={required}
-                        inputRef={ref}
                         color="primary"
                         checked={values || false}
-                        inputProps={
-                          { "data-testid": name } as React.InputHTMLAttributes<HTMLInputElement>
-                        }
+                        slotProps={{
+                          input: {
+                            ref: ref,
+                            "data-testid": name,
+                          } as React.InputHTMLAttributes<HTMLInputElement>,
+                        }}
                       />
                     }
                     label={
@@ -1405,7 +1419,7 @@ const FormCheckBoxArray = ({
   options,
   description,
 }: FormSelectFieldProps & { description: string }) => (
-  <Box px={1}>
+  <Box sx={{ px: 1 }}>
     <p>{label}</p>
     <ConnectForm>
       {({ register, errors, getValues }: ConnectFormMethods) => {
@@ -1425,15 +1439,17 @@ const FormCheckBoxArray = ({
                     control={
                       <Checkbox
                         {...rest}
-                        inputRef={ref}
                         name={name}
                         value={option}
                         checked={values && values?.includes(option) ? true : false}
                         color="primary"
                         defaultValue=""
-                        inputProps={
-                          { "data-testid": name } as React.InputHTMLAttributes<HTMLInputElement>
-                        }
+                        slotProps={{
+                          input: {
+                            ref: ref,
+                            "data-testid": name,
+                          } as React.InputHTMLAttributes<HTMLInputElement>,
+                        }}
                       />
                     }
                     label={option}
@@ -1580,10 +1596,12 @@ const FormArray = ({
     <Grid
       container
       key={`${name}-array`}
-      aria-labelledby={name}
+      sx={{
+        flexDirection: level < 2 ? "row" : "column",
+        mb: level === 1 ? "3rem" : 0,
+      }}
+      aria-label={name}
       data-testid={name}
-      direction={level < 2 ? "row" : "column"}
-      sx={{ mb: level === 1 ? "3rem" : 0 }}
     >
       <Grid size={{ xs: 12, md: 4 }}>
         {
@@ -1622,8 +1640,7 @@ const FormArray = ({
               <Box
                 key={field.id || index}
                 data-testid={`${name}[${index}]`}
-                display="flex"
-                alignItems="center"
+                sx={{ display: "flex", alignItems: "center" }}
               >
                 <FormArrayChildrenTitle elevation={2} square>
                   <FormOneOfField
@@ -1650,7 +1667,11 @@ const FormArray = ({
           if (required && !requiredProperties) requiredProperties = [Object.keys(items)[0]]
 
           return (
-            <Box key={field.id || index} aria-labelledby={name} display="flex" alignItems="center">
+            <Box
+              key={field.id || index}
+              aria-labelledby={name}
+              sx={{ display: "flex", alignItems: "center" }}
+            >
               <FormArrayChildrenTitle elevation={2} square>
                 {
                   items

@@ -12,7 +12,7 @@ const Page403: React.FC = () => {
 
   return (
     <ErrorPageContainer title={t("errorPages.page403.errorTitle")}>
-      <Typography variant="body1" paragraph={true} data-testid="403text">
+      <Typography variant="body1" data-testid="403text " sx={{ mb: 2 }}>
         {t("errorPages.page403.errorText")}
       </Typography>
       <StyledButton

@@ -43,27 +43,22 @@ const WizardSearchBox: React.FC<WizardSearchBoxProps> = props => {
       value={filteringText}
       onChange={handleOnChange}
       placeholder={placeholder}
-      inputProps={{ "data-testid": "wizard-search-box" }}
-      InputProps={{
-        startAdornment: (
-          <SearchIcon
-            fontSize="large"
-            color="secondary"
-            sx={{ mr: "0.75rem" }}
-            className="search-icon"
-          />
-        ),
-        endAdornment: (
-          <IconButton
-            title="Clear"
-            aria-label={t("ariaLabels.clear")}
-            size="medium"
-            sx={{ visibility: filteringText ? "visible" : "hidden" }}
-            onClick={handleClearFilteringText}
-          >
-            <ClearIcon fontSize="large" color="secondary" />
-          </IconButton>
-        ),
+      slotProps={{
+        htmlInput: { "data-testid": "wizard-search-box" },
+        input: {
+          startAdornment: <SearchIcon fontSize="large" color="secondary" sx={{ mr: "0.75rem" }} />,
+          endAdornment: (
+            <IconButton
+              title="Clear"
+              aria-label={t("ariaLabels.clear")}
+              size="medium"
+              sx={{ visibility: filteringText ? "visible" : "hidden" }}
+              onClick={handleClearFilteringText}
+            >
+              <ClearIcon fontSize="large" color="secondary" />
+            </IconButton>
+          ),
+        },
       }}
     />
   )

@@ -90,7 +90,7 @@ const WizardPublishStep = () => {
         <CircularProgress />
       ) : (
         <>
-          <Typography variant="h4" gutterBottom color="secondary" fontWeight="700">
+          <Typography variant="h4" gutterBottom color="secondary" sx={{ fontWeight: "700" }}>
             {title}
           </Typography>
           <p>

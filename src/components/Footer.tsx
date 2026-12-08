@@ -82,10 +82,10 @@ const Footer: React.FC = () => {
     <FooterContainer container data-testid="footer" isfixed={isfixed}>
       <FooterContent>
         <FooterStart>
-          <Typography variant="subtitle2" fontWeight="700" data-testid="footer-name">
+          <Typography variant="subtitle2" data-testid="footer-name" sx={{ fontWeight: "700" }}>
             {t("footer.sdSubmit")}
           </Typography>
-          <Typography variant="subtitle2" fontWeight="400" data-testid="footer-name">
+          <Typography variant="subtitle2" data-testid="footer-name" sx={{ fontWeight: "400" }}>
             <FooterLinkStart
               href="https://csc.fi"
               target="_blank"

@@ -158,8 +158,8 @@ const StepItems = (props: {
           return (
             <Collapse component={"li"} key={item.id}>
               <ObjectItem>
-                <Grid container justifyContent="space-between">
-                  <Grid display="flex" alignItems="center" size={{ xs: 6 }}>
+                <Grid container sx={{ justifyContent: "space-between" }}>
+                  <Grid size={{ xs: 6 }} sx={{ display: "flex", alignItems: "center" }}>
                     <Link
                       tabIndex={0}
                       onClick={() => handleClick(item)}

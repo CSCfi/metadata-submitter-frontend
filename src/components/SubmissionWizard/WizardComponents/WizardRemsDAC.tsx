@@ -26,13 +26,15 @@ const WizardRemsDAC = (props: WizardRemsDACProps) => {
       headerName: t("dacPolicies.dacTitle"),
       sortable: true,
       renderCell: params => (
-        <Box display="flex" alignItems="center" height="100%">
+        <Box sx={{ display: "flex", alignItems: "center", height: "100%" }}>
           <Radio
             checked={selectedDAC === params.row.id}
             onChange={handleDACChange}
             value={params.row.id}
-            inputProps={{ "aria-label": params.row.name }}
             data-testid={params.row.id}
+            slotProps={{
+              input: { "aria-label": params.row.name },
+            }}
           />
           <Typography component="span" data-testid={`rems-dac-item-${params.row.id}`}>
             {params.row.name}

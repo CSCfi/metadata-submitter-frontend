@@ -351,7 +351,7 @@ const Home: React.FC = () => {
       </Box>
       <Paper square elevation={0}>
         <Grid container sx={{ width: "100%" }}>
-          <Grid container justifyContent="flex-start" sx={{ m: "3rem 0" }} size={{ xs: 12 }}>
+          <Grid container sx={{ justifyContent: "flex-start", m: "3rem 0" }} size={{ xs: 12 }}>
             <WizardSearchBox
               placeholder={t("searchItems")}
               filteringText={filteringText}

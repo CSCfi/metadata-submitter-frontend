@@ -2,7 +2,7 @@ import React, { useState } from "react"
 
 import ExpandLess from "@mui/icons-material/ExpandLess"
 import ExpandMore from "@mui/icons-material/ExpandMore"
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline"
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined"
 import LanguageIcon from "@mui/icons-material/Language"
 import LogoutIcon from "@mui/icons-material/Logout"
 import OpenInNewIcon from "@mui/icons-material/OpenInNew"

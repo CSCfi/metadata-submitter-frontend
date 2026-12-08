@@ -42,9 +42,7 @@ const FilesTable: React.FC<FilesTableProps> = props => {
       renderCell: params => {
         return (
           <Box
-            display="flex"
-            alignItems="center"
-            height="100%"
+            sx={{ display: "flex", alignItems: "center", height: "100%" }}
             onClick={() => handleClickFileRow(params.row.id, params.row.name)}
           >
             {!isBucketFile(files, params.row.id) && (

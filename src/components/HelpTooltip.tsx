@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline"
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined"
 import { styled } from "@mui/material/styles"
 import Tooltip, { TooltipProps } from "@mui/material/Tooltip"
 import { useTranslation } from "react-i18next"

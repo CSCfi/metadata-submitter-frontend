@@ -81,9 +81,9 @@ const SecondaryNav: React.FC = () => {
       <Select
         value={projectId ? projectId : ""}
         onChange={handleProjectIdChange}
-        inputProps={{ "aria-label": t("ariaLabels.selectProject") }}
-        IconComponent={ExpandMore}
         sx={{ ".MuiSelect-icon": { color: "primary.main" } }}
+        IconComponent={ExpandMore}
+        slotProps={{ input: { "aria-label": t("ariaLabels.selectProject") } }}
       >
         {user.projects.map(project => (
           <StyledMenuItem key={project.projectId} value={project.projectId}>

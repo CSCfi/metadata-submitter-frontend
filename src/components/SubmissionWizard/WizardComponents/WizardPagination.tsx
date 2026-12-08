@@ -194,9 +194,13 @@ const WizardPagination: React.FC<WizardPaginationProps> = props => {
             page={page}
             rowsPerPage={itemsPerPage}
             rowsPerPageOptions={getRowsPerPageOptions(totalNumberOfItems)}
-            SelectProps={{ IconComponent: ExpandMore }}
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleItemsPerPageChange}
+            slotProps={{
+              select: {
+                IconComponent: ExpandMore,
+              },
+            }}
           />
         </TableRow>
       </TableFooter>

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react"
 
 import CloseIcon from "@mui/icons-material/Close"
 import ContentCopyIcon from "@mui/icons-material/ContentCopy"
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline"
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined"
 import WarningIcon from "@mui/icons-material/Warning"
 import {
   Alert,

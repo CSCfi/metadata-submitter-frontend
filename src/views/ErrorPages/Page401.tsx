@@ -29,7 +29,7 @@ const Page401: React.FC = () => {
     <Navigate to="/" replace />
   ) : (
     <ErrorPageContainer title={t("errorPages.page401.errorTitle")}>
-      <Typography variant="body1" paragraph={true} data-testid="401text">
+      <Typography variant="body1" data-testid="401text" sx={{ mb: 2 }}>
         {t("errorPages.page401.errorText")}
       </Typography>
       <Typography variant="body1">

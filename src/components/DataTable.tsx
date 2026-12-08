@@ -54,7 +54,7 @@ const Table = styled(DataGrid)(({ theme }) => ({
     "& .MuiButtonBase-root": {
       backgroundColor: "transparent",
     },
-    "&:hover": { backgroundColor: "theme.palette.action.hover" },
+    "&:hover": { backgroundColor: theme.palette.action.hover },
   },
   "& .MuiMenuItem-root .MuiListItemIcon-root": {
     minWidth: "unset",
@@ -109,7 +109,7 @@ const DataTable: React.FC<DataTableProps> = props => {
     ) : null
 
   const NoRowsOverlay = () => (
-    <Stack height="100%" alignItems="center" justifyContent="center">
+    <Stack sx={{ alignItems: "center", justifyContent: "center", height: "100%" }}>
       {t("dataTable.noResults")}
     </Stack>
   )

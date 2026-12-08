@@ -240,7 +240,7 @@ const WizardXMLUploadModal = ({ open, handleClose, currentObject }: WizardXMLUpl
         >
           Cancel
         </StyledButton>
-        <Stack position="absolute" bottom="-45%" left="0" right="0">
+        <Stack sx={{ position: "absolute", bottom: "-45%", left: 0, right: 0 }}>
           {errors.fileUpload?.type === "isFile" && (
             <CustomAlert
               severity="error"
@@ -273,14 +273,16 @@ const WizardXMLUploadModal = ({ open, handleClose, currentObject }: WizardXMLUpl
 
         {loading && (
           <Stack
-            width="100%"
-            height="100%"
-            position="absolute"
-            top="0"
-            left="0"
-            justifyContent="center"
-            alignItems="center"
-            bgcolor="rgba(0, 0, 0, 0.5)"
+            sx={{
+              width: "100%",
+              height: "100%",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              justifyContent: "center",
+              alignItems: "center",
+              bgcolor: "rgba(0, 0, 0, 0.5)",
+            }}
           >
             <CircularProgress />
           </Stack>

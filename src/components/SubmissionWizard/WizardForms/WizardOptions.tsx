@@ -80,8 +80,8 @@ const WizardOptions: React.FC<WizardOptionsProps> = props => {
   }
 
   return (
-    <Stack direction="row" alignItems="center" justifyContent="flex-end">
-      <Typography variant="subtitle2" color="primary" fontWeight={700}>
+    <Stack direction="row" sx={{ alignItems: "center", justifyContent: "flex-end" }}>
+      <Typography variant="subtitle2" color="primary" sx={{ fontWeight: "700" }}>
         {t("formActions.options")}
       </Typography>
       <IconButton
@@ -97,9 +97,14 @@ const WizardOptions: React.FC<WizardOptionsProps> = props => {
       </IconButton>
       <Menu
         id="options"
-        MenuListProps={{
-          "aria-labelledby": "options-button",
-          style: { padding: 0, width: "17rem" },
+        slotProps={{
+          list: {
+            "aria-labelledby": "options-button",
+            sx: {
+              padding: 0,
+              width: "17rem",
+            },
+          },
         }}
         anchorEl={anchorEl}
         open={open}

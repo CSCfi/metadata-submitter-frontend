@@ -142,7 +142,13 @@ const CreateSubmissionForm = () => {
     >
       <WizardStepContentHeader action={SaveButton} />
       <CardContent>
-        <Typography variant="h4" gutterBottom component="div" color="secondary" fontWeight="700">
+        <Typography
+          variant="h4"
+          gutterBottom
+          component="div"
+          color="secondary"
+          sx={{ fontWeighgt: "700" }}
+        >
           {t("newSubmission.nameSubmission")}
         </Typography>
         <Controller

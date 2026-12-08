@@ -43,7 +43,7 @@ const WizardAddObjectStep = () => {
 
       <Grid>
         {!openedXMLModal && loading && (
-          <Grid container justifyContent="center">
+          <Grid container sx={{ justifyContent: "center" }}>
             <CircularProgress />
           </Grid>
         )}

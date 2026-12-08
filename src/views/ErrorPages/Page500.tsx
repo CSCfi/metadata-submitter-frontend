@@ -13,7 +13,7 @@ const Page500: React.FC = () => {
 
   return (
     <ErrorPageContainer title={t("errorPages.page500.errorTitle")}>
-      <Typography variant="body1" paragraph={true} data-testid="500text">
+      <Typography variant="body1" data-testid="500text" sx={{ mb: 2 }}>
         {t("errorPages.page500.errorText")}
       </Typography>
       <Typography variant="body1" data-testid="500text2">

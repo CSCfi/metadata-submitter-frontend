@@ -27,14 +27,16 @@ const WizardRemsPolicies = (props: WizardRemsPoliciesProps) => {
       headerName: t("dacPolicies.policyTitle"),
       sortable: true,
       renderCell: params => (
-        <Box display="flex" alignItems="center" height="100%">
+        <Box sx={{ display: "flex", alignItems: "center", height: "100%" }}>
           <Checkbox
             checked={selectedPolicies.includes(params.row.id)}
             onChange={handlePolicyChange}
             value={params.row.id}
             name={params.row.name}
-            inputProps={{ "aria-label": params.row.name }}
             data-testid={params.row.id}
+            slotProps={{
+              input: { "aria-label": params.row.name },
+            }}
           />
           <Typography component="span" data-testid={`dacPolicies-item-${params.row.id}`}>
             {params.row.name}

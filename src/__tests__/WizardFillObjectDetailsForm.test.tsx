@@ -128,7 +128,7 @@ describe("WizardFillObjectDetailsForm", () => {
     renderWithProviders(<WizardFillObjectDetailsForm />, { preloadedState: state })
 
     // For description with length more than 60, the tooltip should display Read more/Expand
-    const tooltipIcon = await waitFor(() => screen.getAllByTestId("HelpOutlineIcon")[0])
+    const tooltipIcon = await waitFor(() => screen.getAllByTestId("HelpOutlineOutlinedIcon")[0])
 
     act(() => {
       fireEvent.mouseOver(tooltipIcon)
@@ -166,7 +166,7 @@ describe("WizardFillObjectDetailsForm", () => {
     renderWithProviders(<WizardFillObjectDetailsForm />, { preloadedState: state })
 
     // For description with length equal or less than 60, the tooltip should display all content
-    const TooltipIcon = await waitFor(() => screen.getAllByTestId("HelpOutlineIcon")[1])
+    const TooltipIcon = await waitFor(() => screen.getAllByTestId("HelpOutlineOutlinedIcon")[1])
 
     act(() => {
       fireEvent.mouseOver(TooltipIcon)

@@ -36,7 +36,7 @@ const WizardDataBucketTable: React.FC<DataBucketTableProps> = props => {
       sortable: true,
       renderCell: params => {
         return (
-          <Box display="flex" alignItems="center" height="100%">
+          <Box sx={{ display: "flex", alignItems: "center", height: "100%" }}>
             {!linkedBucket && (
               <Radio
                 checked={selectedBucket === params.row.name}

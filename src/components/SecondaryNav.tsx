@@ -17,9 +17,9 @@ import { ExtraObjectTypes } from "constants/wizardObject"
 import { setProjectId } from "features/projectIdSlice"
 import { setObjectType } from "features/wizardObjectTypeSlice"
 import { resetSubmission } from "features/wizardSubmissionSlice"
-import { useAppSelector, useAppDispatch } from "hooks"
+import { useAppSelector, useAppDispatch, useLocale } from "hooks"
 import { RootState } from "rootReducer"
-import { pathWithLocale } from "utils"
+import { localizePath } from "utils"
 
 const StyledSecondaryNavBar = styled(AppBar)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
@@ -63,6 +63,7 @@ const StyledMenuItem = styled(MenuItem)(({ theme }) => ({
  */
 const SecondaryNav: React.FC = () => {
   const dispatch = useAppDispatch()
+  const locale = useLocale()
   const user = useAppSelector((state: RootState) => state.user)
   const projectId = useAppSelector((state: RootState) => state.projectId as string)
   const { t } = useTranslation()
@@ -100,7 +101,7 @@ const SecondaryNav: React.FC = () => {
         <div>{projectSelection}</div>
         <Link
           component={RouterLink}
-          to={{ pathname: pathWithLocale("submission"), search: "?step=1" }}
+          to={{ pathname: localizePath(locale, "submission"), search: "?step=1" }}
           sx={{ ml: "auto" }}
         >
           <Button

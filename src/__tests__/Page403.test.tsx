@@ -44,7 +44,7 @@ describe("Page403", () => {
   test("links to main page '/' if the user is not logged in", async () => {
     act(() => {
       renderWithProviders(
-        <MemoryRouter initialEntries={[{ pathname: "/error403" }]}>
+        <MemoryRouter initialEntries={["/error403"]}>
           <App />
         </MemoryRouter>
       )
@@ -63,7 +63,7 @@ describe("Page403", () => {
     )
     act(() => {
       renderWithProviders(
-        <MemoryRouter initialEntries={[{ pathname: "/error403" }]}>
+        <MemoryRouter initialEntries={["/error403"]}>
           <App />
         </MemoryRouter>
       )

@@ -3,7 +3,7 @@ import { uniq } from "lodash"
 import moment from "moment"
 import { useLocation } from "react-router"
 
-import { Locale } from "constants/translation"
+import { isLocale, Locale } from "constants/translation"
 import { FEGAObjectTypes } from "constants/wizardObject"
 import type {
   BucketFile,
@@ -58,13 +58,15 @@ export const getOrigObjectType = (schema: string): string => {
   return objectType
 }
 
-// Create localized path
-// Using useSelector hook causes rendering errors and local storage is used instead
-export const pathWithLocale = (path: string): string => {
-  const locale = localStorage.getItem("locale") || Locale.defaultLocale
-
-  return `/${locale}/${path}`
+// Split pathname into its locale segment (if any) and the remaining path without leading slash
+export const splitLocale = (pathname: string): { locale?: Locale; path: string } => {
+  const [, firstSegment, ...rest] = pathname.split("/")
+  return isLocale(firstSegment)
+    ? { locale: firstSegment, path: rest.join("/") }
+    : { path: pathname.replace(/^\//, "") }
 }
+
+export const localizePath = (locale: Locale, path: string): string => `/${locale}/${path}`
 
 // Get unique "fileTypes" from Run form or Analysis form
 export const getNewUniqueFileTypes = (

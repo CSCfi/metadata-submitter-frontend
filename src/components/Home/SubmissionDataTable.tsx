@@ -13,9 +13,9 @@ import WizardAlert from "components/SubmissionWizard/WizardComponents/WizardAler
 import { ExtraObjectTypes } from "constants/wizardObject"
 import { SubmissionStatus } from "constants/wizardSubmission"
 import { setObjectType } from "features/wizardObjectTypeSlice"
-import { useAppDispatch } from "hooks"
+import { useAppDispatch, useLocale } from "hooks"
 import { SubmissionRow } from "types"
-import { getConvertedDate, pathWithLocale } from "utils"
+import { getConvertedDate, localizePath } from "utils"
 
 type SubmissionDataTableProps = {
   submissionType: string
@@ -34,6 +34,7 @@ const SubmissionDataTable: React.FC<SubmissionDataTableProps> = props => {
   const dispatch = useAppDispatch()
   const { submissionType, page, totalItems, fetchPageOnChange, rows, onDeleteSubmission } = props
   const navigate = useNavigate()
+  const locale = useLocale()
   const { t } = useTranslation()
 
   const [alert, setAlert] = useState(false)
@@ -110,7 +111,7 @@ const SubmissionDataTable: React.FC<SubmissionDataTableProps> = props => {
   const handleEditSubmission = async (e, id) => {
     e.stopPropagation()
     navigate({
-      pathname: pathWithLocale(`submission/${id}`),
+      pathname: localizePath(locale, `submission/${id}`),
       search: `step=1`,
     })
     dispatch(setObjectType(ExtraObjectTypes.submissionDetails))

@@ -73,12 +73,12 @@ const SubmissionWizard: React.FC = () => {
   })
   const [isValidSubmission, setValidSubmission] = useState<boolean>(true)
 
-  // Step is valid if it's within the workflow's steps
+  const isLoadingWorkflow = !!submissionId && !currentWorkflow.steps.length // Workflow is still loading
+  const stepCount = submissionId ? currentWorkflow.steps.length : 1 // step=1 for new submission
+
+  // Step is valid within the workflow's steps
   const isValidStep =
-    !currentWorkflow.steps.length ||
-    (Number.isInteger(wizardStep) &&
-      wizardStep > 0 &&
-      wizardStep < currentWorkflow.steps.length + 1)
+    isLoadingWorkflow || (Number.isInteger(wizardStep) && wizardStep > 0 && wizardStep <= stepCount)
 
   const objectFormRef = useRef<HandlerRef>(undefined)
 

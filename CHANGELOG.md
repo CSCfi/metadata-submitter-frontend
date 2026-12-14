@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2026.12.0] - 2026-12-14
+
 ### Changed
 
+- Consolidated URL navigation and locale management into a centralized implementation (#1162)
 - Updated unit tests for error pages
 - Refactored Redux state buckets
 
@@ -19,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- (users) Entering an invalid step number in the URL when creating a new submission results in a 404 page.
 - (users) Wrong submissionId or wizard step should redirect to error page 404 instead of an empty view (#1161)
 - (users) Error page 403 no longer redirects to page 401 for unauthenticated user (#949)
 - (users) Typing random URL path redirects to error page 404 (#1160)
@@ -837,7 +841,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - React SPA initialization with URL routing
 - XML upload form for metadata object types with validation and notifications about upload status
 
-[Unreleased]: https://gitlab.ci.csc.fi/sds-dev/sd-submit/metadata-submitter-frontend/compare/2026.11.9...HEAD
+[Unreleased]: https://gitlab.ci.csc.fi/sds-dev/sd-submit/metadata-submitter-frontend/compare/2026.12.0...HEAD
+[2026.12.0]: https://gitlab.ci.csc.fi/sds-dev/sd-submit/metadata-submitter-frontend/compare/2026.11.9...2026.12.0
 [2026.11.9]: https://gitlab.ci.csc.fi/sds-dev/sd-submit/metadata-submitter-frontend/compare/2026.11.8...2026.11.9
 [2026.11.8]: https://gitlab.ci.csc.fi/sds-dev/sd-submit/metadata-submitter-frontend/compare/2026.11.7...2026.11.8
 [2026.11.7]: https://gitlab.ci.csc.fi/sds-dev/sd-submit/metadata-submitter-frontend/compare/2026.11.6...2026.11.7

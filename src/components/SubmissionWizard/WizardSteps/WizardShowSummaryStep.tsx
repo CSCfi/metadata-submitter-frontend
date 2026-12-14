@@ -20,9 +20,9 @@ import WizardObjectStatusBadge from "../WizardComponents/WizardObjectStatusBadge
 import { SDObjectTypes, FormStatus } from "constants/wizardObject"
 import { resetObjectType } from "features/wizardObjectTypeSlice"
 import { updateStep } from "features/wizardStepObjectSlice"
-import { useAppSelector, useAppDispatch } from "hooks"
+import { useAppSelector, useAppDispatch, useLocale } from "hooks"
 import { SubmissionDetails } from "types"
-import { pathWithLocale } from "utils"
+import { localizePath } from "utils"
 
 const SummaryTable = styled(DataGrid)(({ theme }) => ({
   "& .MuiDataGrid-filler": {
@@ -89,6 +89,7 @@ const WizardShowSummaryStep: React.FC = () => {
 
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+  const locale = useLocale()
 
   const { t } = useTranslation()
 
@@ -106,7 +107,10 @@ const WizardShowSummaryStep: React.FC = () => {
 
     dispatch(updateStep({ step: step, objectType: objectType }))
     dispatch(resetObjectType())
-    navigate({ pathname: pathWithLocale(`submission/${submissionId}`), search: `step=${step}` })
+    navigate({
+      pathname: localizePath(locale, `submission/${submissionId}`),
+      search: `step=${step}`,
+    })
   }
 
   // Table of all summary rows

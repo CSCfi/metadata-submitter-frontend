@@ -23,9 +23,9 @@ import { resetUnsavedForm } from "features/unsavedFormSlice"
 import { resetCurrentObject } from "features/wizardCurrentObjectSlice"
 import { setObjectType, resetObjectType } from "features/wizardObjectTypeSlice"
 import { updateStep } from "features/wizardStepObjectSlice"
-import { useAppDispatch, useAppSelector } from "hooks"
+import { useAppDispatch, useAppSelector, useLocale } from "hooks"
 import type { HandlerRef, StepObject } from "types"
-import { hasMetadata, pathWithLocale } from "utils"
+import { hasMetadata, localizePath } from "utils"
 
 const ActionButton = (props: {
   step: number
@@ -41,8 +41,10 @@ const ActionButton = (props: {
   const unsavedForm = useAppSelector(state => state.unsavedForm)
   const dispatch = useAppDispatch()
   const [alert, setAlert] = useState(false)
+  const locale = useLocale()
 
-  const pathname = pathWithLocale(
+  const pathname = localizePath(
+    locale,
     submission.submissionId ? `submission/${submission.submissionId}` : `submission`
   )
 
@@ -110,6 +112,7 @@ const StepItems = (props: {
   const [alert, setAlert] = useState(false)
   const [clickedItem, setClickedItem] = useState({})
   const { t } = useTranslation()
+  const locale = useLocale()
 
   const handleClick = (item: StepObject) => {
     setClickedItem(item)
@@ -132,12 +135,12 @@ const StepItems = (props: {
       dispatch(resetCurrentObject())
       dispatch(setObjectType(objectType))
       navigate({
-        pathname: pathWithLocale(`submission/${submissionId}`),
+        pathname: localizePath(locale, `submission/${submissionId}`),
         search: `step=${step}`,
       })
       return
     }
-    editObjectHook(objectType, formObject, step, submissionId, dispatch, navigate)
+    editObjectHook(objectType, formObject, step, submissionId, dispatch, navigate, locale)
   }
 
   const handleAlert = (navigate: boolean) => {

@@ -1,13 +1,14 @@
 import { NavigateFunction } from "react-router"
 
 import { ResponseStatus } from "constants/responseStatus"
+import type { Locale } from "constants/translation"
 import { setFocus } from "features/focusSlice"
 import { updateStatus } from "features/statusMessageSlice"
 import { resetCurrentObject, setCurrentObject } from "features/wizardCurrentObjectSlice"
 import { setObjectType } from "features/wizardObjectTypeSlice"
 import submissionAPIService from "services/submissionAPI"
 import type { APIResponse, StepObject } from "types"
-import { pathWithLocale } from "utils"
+import { localizePath } from "utils"
 
 /*
  * Fetch an object based on its schema and accessionId,
@@ -19,7 +20,8 @@ const editObjectHook = async (
   step: number,
   submissionId: string,
   dispatch: (reducer: unknown) => Promise<APIResponse<void>>,
-  navigate: NavigateFunction
+  navigate: NavigateFunction,
+  locale: Locale
 ) => {
   try {
     const response = await submissionAPIService.getObjectByObjectId(
@@ -27,7 +29,7 @@ const editObjectHook = async (
       objectType,
       item.id as string
     )
-    const pathname = pathWithLocale(`submission/${submissionId}`)
+    const pathname = localizePath(locale, `submission/${submissionId}`)
 
     dispatch(setObjectType(objectType))
     dispatch(resetCurrentObject())

@@ -10,7 +10,7 @@ describe("Page401", () => {
 
   test("renders Page401 component", () => {
     renderWithProviders(
-      <MemoryRouter initialEntries={[{ pathname: "/error401" }]}>
+      <MemoryRouter initialEntries={["/error401"]}>
         <App />
       </MemoryRouter>
     )
@@ -22,7 +22,7 @@ describe("Page401", () => {
     vi.useFakeTimers()
 
     const component = renderWithProviders(
-      <MemoryRouter initialEntries={[{ pathname: "/error401" }]}>
+      <MemoryRouter initialEntries={["/error401"]}>
         <App />
       </MemoryRouter>
     )
@@ -43,7 +43,7 @@ describe("Page401", () => {
       JSON.stringify({ id: "001", name: "Test User", projects: [{ projectId: "PROJECT1" }] })
     )
     renderWithProviders(
-      <MemoryRouter initialEntries={[{ pathname: "/error401" }]}>
+      <MemoryRouter initialEntries={["/error401"]}>
         <App />
       </MemoryRouter>
     )

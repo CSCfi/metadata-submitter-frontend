@@ -1,24 +1,19 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 
 import { Container, ContainerProps } from "@mui/material"
 import CssBaseline from "@mui/material/CssBaseline"
 import { styled } from "@mui/material/styles"
 import { Routes, Route, useLocation, Navigate, type Location } from "react-router"
 
-import i18n from "./i18n"
-
 import APIKeysModal from "components/APIKeysModal"
 import Footer from "components/Footer"
+import LocaleLayout, { LocaleRedirect } from "components/LocaleLayout"
 import Nav from "components/Nav"
 import ProtectedRoute from "components/ProtectedRoute"
 import SecondaryNav from "components/SecondaryNav"
 import StatusMessageHandler from "components/StatusMessageHandler"
-import { Locale } from "constants/translation"
-import { setLocale } from "features/localeSlice"
-import { useAppSelector, useAppDispatch } from "hooks"
 import Page401 from "views/ErrorPages/Page401"
 import Page403 from "views/ErrorPages/Page403"
-import Page404 from "views/ErrorPages/Page404"
 import Page500 from "views/ErrorPages/Page500"
 import Home from "views/Home"
 import Login from "views/Login"
@@ -56,31 +51,7 @@ const RouteContainer = (props: ContainerProps) => (
  * Set up React router and app structure.
  */
 const App: React.FC = () => {
-  const dispatch = useAppDispatch()
-  const locale = useAppSelector(state => state.locale)
-
   const location = useLocation()
-
-  useEffect(() => {
-    // Get locale from url and set application wide locale setting
-    const getLocale = () => {
-      let locale: string
-      const locales = ["en", "fi"]
-      const currentLocale = location.pathname.split("/")[1]
-      if (locales.indexOf(currentLocale) > -1) {
-        locale = currentLocale
-      } else locale = Locale.defaultLocale
-
-      i18n.changeLanguage(locale)
-
-      dispatch(setLocale(locale))
-    }
-    getLocale()
-  }, [dispatch])
-
-  const setPath = (path: string) => {
-    return `/:locale/${path}`
-  }
 
   const submissionElement = (
     <RouteContainer>
@@ -98,34 +69,25 @@ const App: React.FC = () => {
         <APIKeysModal open={isOpenKeyModal} onClose={() => setIsOpenKeyModal(false)} />
       )}
       <Routes>
-        <Route path="/home" element={<Navigate replace to={`/${locale}/home`} />} />
-        <Route
-          path="/submission/*"
-          element={
-            <Navigate
-              replace
-              to={{ pathname: `/${locale}/${location.pathname}`, search: location.search }}
+        {/* Localized routes */}
+        <Route path=":locale" element={<LocaleLayout />}>
+          <Route index element={<Navigate replace to="home" />} />
+          {/* Protected routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route
+              path="home"
+              element={
+                <RouteContainer
+                  disableGutters
+                  sx={{
+                    bgcolor: "common.white",
+                  }}
+                >
+                  <Home />
+                </RouteContainer>
+              }
             />
-          }
-        />
-        {/* Protected routes */}
-        <Route element={<ProtectedRoute />}>
-          <Route
-            path={setPath("home")}
-            element={
-              <RouteContainer
-                disableGutters
-                sx={{
-                  bgcolor: "common.white",
-                }}
-              >
-                <Home />
-              </RouteContainer>
-            }
-          />
-          <Route path={setPath("submission")}>
-            <Route path=":submissionId" element={submissionElement} />
-            <Route path="" element={submissionElement} />
+            <Route path="submission/:submissionId?" element={submissionElement} />
           </Route>
         </Route>
         <Route
@@ -141,7 +103,7 @@ const App: React.FC = () => {
         <Route path="/error401" element={<Page401 />} />
         <Route path="/error403" element={<Page403 />} />
         <Route path="/error500" element={<Page500 />} />
-        <Route path="*" element={<Page404 />} />
+        <Route path="*" element={<LocaleRedirect />} />
       </Routes>
       <StatusMessageHandler />
       <Footer />

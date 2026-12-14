@@ -30,9 +30,9 @@ import { setLocale } from "features/localeSlice"
 import { resetUnsavedForm } from "features/unsavedFormSlice"
 import { resetObjectType } from "features/wizardObjectTypeSlice"
 import { resetSubmission } from "features/wizardSubmissionSlice"
-import { useAppSelector, useAppDispatch } from "hooks"
+import { useAppSelector, useAppDispatch, useLocale } from "hooks"
 import { RootState } from "rootReducer"
-import { pathWithLocale } from "utils"
+import { localizePath, splitLocale } from "utils"
 import { addApiPrefix } from "utils/getConfig"
 
 const NavBar = styled(AppBar)(({ theme }) => ({
@@ -68,7 +68,7 @@ const NavLinks = styled("nav")(({ theme }) => ({
 }))
 
 type MenuItemProps = {
-  currentLocale: string
+  currentLocale: Locale
 }
 
 const prefixedPath: string = await addApiPrefix("/logout")
@@ -146,21 +146,18 @@ const LanguageSelector = (props: MenuItemProps) => {
   const open = Boolean(anchorEl)
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+  const location = useLocation()
   const chosenLanguage = t(`visibleLanguage.${currentLocale}`)
 
-  const changeLang = (locale: string) => {
-    const pathWithoutLocale = location.pathname.includes(`${currentLocale}`)
-      ? location.pathname.split(`/${currentLocale}/`)[1]
-      : location.pathname.replace("/", "")
-
-    if (!PublicPaths.includes(location.pathname)) {
-      navigate({ pathname: `/${locale}/${pathWithoutLocale}`, search: location.search })
+  const changeLang = (locale: Locale) => {
+    if (PublicPaths.includes(location.pathname)) {
+      dispatch(setLocale(locale))
+      i18n.changeLanguage(locale)
+    } else {
+      const { path } = splitLocale(location.pathname)
+      navigate({ pathname: localizePath(locale, path), search: location.search })
     }
-    dispatch(setLocale(locale))
-    i18n.changeLanguage(locale).then(t => {
-      t("key")
-      handleClose()
-    })
+    handleClose()
   }
 
   const handleClick = (event: { currentTarget: HTMLElement }) => {
@@ -308,7 +305,7 @@ const SupportSelector = ({ handleOpenKeyModal }) => {
 
 const NavigationMenu = ({ handleOpenKeyModal }) => {
   const location = useLocation()
-  const currentLocale = useAppSelector(state => state.locale) || Locale.defaultLocale
+  const currentLocale = useLocale()
   const user = useAppSelector(state => state.user)
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
@@ -317,7 +314,7 @@ const NavigationMenu = ({ handleOpenKeyModal }) => {
 
   const handleAlert = (alertWizard: boolean) => {
     if (alertWizard) {
-      navigate(pathWithLocale("home"))
+      navigate(localizePath(currentLocale, "home"))
       dispatch(resetObjectType())
       dispatch(resetSubmission())
       dispatch(resetUnsavedForm())
@@ -354,9 +351,10 @@ const NavigationMenu = ({ handleOpenKeyModal }) => {
 
 const NavToolBar = ({ handleOpenKeyModal }) => {
   const { t } = useTranslation()
+  const locale = useLocale()
   return (
     <Toolbar disableGutters>
-      <Link to={pathWithLocale("home")} component={RouterLink} sx={{ m: "1.5rem 2rem" }}>
+      <Link to={localizePath(locale, "home")} component={RouterLink} sx={{ m: "1.5rem 2rem" }}>
         <Logo src={logo} alt="CSC_logo" />
       </Link>
       <ServiceTitle variant="h5">{t("serviceTitle")}</ServiceTitle>

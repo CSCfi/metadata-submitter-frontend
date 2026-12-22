@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- (users) There is filtering for options to show only organisations including any of types Education, Funder or Healthcare
+- (users) New autocomplete options to Publisher field of metadata form
+- Filtering to apply affiliation field options.
+- New autocomplete query and filter of given types to Publisher and Funder fields of metadata form (#1121) (#1124)
+
+### Changed
+
+- Added tests for publisher and funder autocomplete fields into FormAutocompleteField.test.tsx (#1121) (#1124)
+- modified mockOrganisations in FormAutocompleteField.test.tsx (#1121)
+
 ## [2026.12.0] - 2026-12-14
 
 ### Changed

@@ -160,7 +160,16 @@ const traverseFields = (
   const label = object.title ?? lastPathItem
   const required = !!requiredProperties?.includes(lastPathItem) || requireFirst || false
   const description = object.description
-  const autoCompleteIdentifiers = ["organisation", "name of the place of affiliation"]
+  const autoCompleteIdentifiers: string[] = [
+    "organisation",
+    "publisher name",
+    "name of the place of affiliation",
+    "geolocation place",
+    "funder name",
+  ]
+
+  const findSource = (label: string): AutocompleteSource =>
+    label.toLowerCase().includes("geolocation place") ? "finto" : "ror"
 
   const selectOptions = getSelectOptions(object)
   if (selectOptions)
@@ -244,15 +253,7 @@ const traverseFields = (
           label={label}
           required={required}
           description={description}
-        />
-      ) : lastPathItem === "geoLocationPlace" ? (
-        <FormAutocompleteField
-          key={name}
-          name={name}
-          label={label}
-          required={required}
-          description={description}
-          source="finto"
+          source={findSource(label)}
         />
       ) : name.includes("keywords") ? (
         <FormSection key={name} name={name} label={label} level={path.length}>
@@ -1060,7 +1061,6 @@ const FormAutocompleteField = ({
   const fetchOrganisations = async (searchTerm: string) => {
     try {
       const response = await rorAPIService.getOrganisations(searchTerm)
-
       setLoading(false)
 
       const mappedOrganisations =

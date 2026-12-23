@@ -74,7 +74,7 @@ const SubmissionWizard: React.FC = () => {
   const [isValidSubmission, setValidSubmission] = useState<boolean>(true)
 
   const isLoadingWorkflow = !!submissionId && !currentWorkflow.steps.length // Workflow is still loading
-  const stepCount = submissionId ? currentWorkflow.steps.length : 1 // step=1 for new submission
+  const stepCount = submissionId ? currentWorkflow.steps.length + 1 : 1 // step=1 for new submission, +1 submission details
 
   // Step is valid within the workflow's steps
   const isValidStep =

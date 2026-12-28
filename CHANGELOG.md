@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added tests for publisher and funder autocomplete fields into FormAutocompleteField.test.tsx (#1121) (#1124)
 - modified mockOrganisations in FormAutocompleteField.test.tsx (#1121)
 
+### Fixed
+
+- (users) Summary and publish pages are visible again (#1163)
+- Updated summary page to use Button instead of GridActionsCellItem, where menuItem being outside of menu is deprecated (#1163)
+- Increased step count to match workflow step count added with one for dataset description page (#1163)
+
 ## [2026.12.0] - 2026-12-14
 
 ### Changed

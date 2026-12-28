@@ -2,16 +2,11 @@ import React, { useState } from "react"
 
 import EditIcon from "@mui/icons-material/Edit"
 import Box from "@mui/material/Box"
+import Button from "@mui/material/Button"
 import Container from "@mui/material/Container"
 import { styled } from "@mui/material/styles"
 import Typography from "@mui/material/Typography"
-import {
-  DataGrid,
-  GridColDef,
-  GridActionsCellItem,
-  GridRenderCellParams,
-  GridSortModel,
-} from "@mui/x-data-grid"
+import { DataGrid, GridColDef, GridRenderCellParams, GridSortModel } from "@mui/x-data-grid"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router"
 
@@ -212,18 +207,18 @@ const WizardShowSummaryStep: React.FC = () => {
       field: "edit",
       headerName: "",
       renderCell: (params: GridRenderCellParams) => (
-        <GridActionsCellItem
-          icon={<EditIcon color="primary" />}
-          label={t("edit")}
-          showInMenu
-          onClick={() => {
-            handleEdit(params.row.objectType, params.row.step)
-          }}
+        <Button
+          size="small"
+          startIcon={<EditIcon />}
+          onClick={() => handleEdit(params.row.objectType, params.row.step)}
           data-testid={`edit-${params.row.objectType}-summary`}
           disabled={
             params.row.objectType === SDObjectTypes.linkBucket && submission.bucket !== undefined
           }
-        />
+          sx={{ fontSize: "1.5rem" }}
+        >
+          {t("edit")}
+        </Button>
       ),
       flex: 0.5,
     },
